@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Collections | District Wheels</title>
+    <link rel="icon" type="image/png" href="assets/dcw-logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Sticky Navigation -->
+    <nav class="navbar">
+        <!-- Hamburger Icon (Only visible on mobile) -->
+        <div class="hamburger">
+            <i class="ri-menu-line"></i>
+        </div>
+
+        <div class="nav-links">
+            <!-- Close Button (Only visible on mobile) -->
+            <span class="close-menu"><i class="ri-close-line"></i></span>
+            <a href="index.html">HOME</a>
+            <a href="shop.html">SHOP</a>
+            <a href="collection.html">COLLECTION</a>
+        </div>
+
+        <div class="logo">
+            <a href="index.html">
+                <img src="assets/navbar.png" alt="District Wheels Logo">
+            </a>
+        </div>
+
+        <div class="nav-icons">
+            <a href="#"><i class="ri-search-line"></i></a>
+            <a href="login.html"><i class="ri-user-line"></i></a>
+            <a href="cart.html"><i class="ri-shopping-cart-2-line"></i></a>
+        </div>
+    </nav>
+
+    <!-- Hero Banner (Reusing shop-hero styles) -->
+    <!-- Swap 'assets/collection-banner.jpg' with your red Tarmac Works photo -->
+    <header class="shop-hero" style="background-image: url('assets/collection-banner.jpg');">
+        <h1>ALL COLLECTIONS</h1>
+    </header>
+
+    <main class="container">
+
+        <!-- Sorting Controls (Reusing shop-controls styles) -->
+        <div class="shop-controls">
+            <label for="sort">Sort by:</label>
+            <select id="sort" class="sort-select">
+                <option value="all">All</option>
+                <option value="a-z">Alphabetically, A-Z</option>
+                <option value="z-a">Alphabetically, Z-A</option>
+            </select>
+        </div>
+
+        <!-- Brands Grid -->
+        <div class="grid-3">
+            <!-- Brand 1 -->
+            <a href="shop.html" class="collection-card">
+                <div class="collection-box">
+                    <img src="assets/logo-tarmac.png" alt="Tarmac Works">
+                </div>
+                <p class="collection-title">Tarmac Works</p>
+            </a>
+
+            <!-- Brand 2 -->
+            <a href="shop.html" class="collection-card">
+                <div class="collection-box">
+                    <img src="assets/logo-inno64.png" alt="Inno64">
+                </div>
+                <p class="collection-title">INNO64</p>
+            </a>
+
+            <!-- Brand 3 -->
+            <a href="shop.html" class="collection-card">
+                <div class="collection-box">
+                    <img src="assets/logo-kaido.png" alt="Kaido House">
+                </div>
+                <p class="collection-title">KAIDOHOUSE</p>
+            </a>
+
+            <!-- Brand 4 -->
+            <a href="shop.html" class="collection-card">
+                <div class="collection-box">
+                    <img src="assets/logo-hobbyjapan.png" alt="Hobby Japan">
+                </div>
+                <p class="collection-title">HOBBY JAPAN</p>
+            </a>
+
+            <!-- Brand 5 -->
+            <a href="shop.html" class="collection-card">
+                <div class="collection-box">
+                    <img src="assets/logo-microturbo.png" alt="Micro Turbo">
+                </div>
+                <p class="collection-title">MICRO TURBO</p>
+            </a>
+
+            <!-- Brand 6 -->
+            <a href="shop.html" class="collection-card">
+                <div class="collection-box">
+                    <img src="assets/logo-minigt.png" alt="Mini GT">
+                </div>
+                <p class="collection-title">MINIGT</p>
+            </a>
+        </div>
+    </main>
+
+    <!-- Sticky Footer -->
+    <footer class="footer">
+        <h3>Contact Us</h3>
+        <div class="social-icons">
+            <a href="https://www.tiktok.com/@_districtwheels"><i class="ri-tiktok-fill"></i></a>
+            <a href="https://www.facebook.com/DistrictWheels"><i class="ri-facebook-box-fill"></i></a>
+            <a href="mailto:parkhero786@gmail.com"><i class="ri-mail-fill"></i></a>
+            <a href="https://www.instagram.com/_districtwheels/"><i class="ri-instagram-line"></i></a>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

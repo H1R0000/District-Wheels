@@ -1,0 +1,814 @@
+/* =========================================
+   GLOBAL VARIABLES & RESET
+========================================= */
+:root {
+    --dw-yellow: #F1C338;
+    --dw-black: #000000;
+    --dw-white: #FFFFFF;
+    --dw-gray: #1a1a1a;
+    --text-main: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background-color: var(--dw-black);
+    color: var(--text-main);
+
+    /* Sticky Footer Setup */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+a {
+    text-decoration: none !important;
+    color: inherit;
+    transition: opacity 0.2s;
+}
+
+/* =========================================
+   SHARED LAYOUTS & COMPONENTS
+========================================= */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.btn-primary {
+    background-color: var(--dw-yellow);
+    color: var(--dw-black);
+    padding: 1rem 2rem;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: opacity 0.3s;
+}
+
+.btn-primary:hover {
+    opacity: 0.8;
+}
+
+/* =========================================
+   NAVIGATION & FOOTER
+========================================= */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 5%;
+    background-color: var(--dw-yellow);
+    color: #000000;
+    font-weight: 600;
+
+    /* Add these 3 lines to make it sticky */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a:hover {
+    opacity: 0.7;
+    /* Gentle fade instead of underline */
+}
+
+.logo a {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    max-height: 45px;
+    width: auto;
+    object-fit: contain;
+}
+
+.nav-icons {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-icons a,
+.nav-icons span {
+    font-size: 1.4rem;
+    color: #000000;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    display: inline-block;
+}
+
+.nav-icons a:hover,
+.nav-icons span:hover {
+    transform: scale(1.1);
+}
+
+.footer {
+    background-color: var(--dw-yellow);
+    color: #000000;
+    text-align: center;
+    padding: 1.5rem 1rem;
+    margin-top: 3rem;
+    flex-shrink: 0;
+    /* Keeps footer from squishing */
+}
+
+.footer h3 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.social-icons a {
+    font-size: 1.8rem;
+    color: #000000;
+}
+
+.social-icons a:hover {
+    opacity: 0.7;
+}
+
+/* =========================================
+   HOME PAGE STYLES
+========================================= */
+.hero-slider {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 85vh;
+    overflow: hidden;
+    background-color: var(--dw-black);
+    border-bottom: 2px solid var(--dw-gray);
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    background-size: cover;
+    background-position: center;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--dw-black);
+    font-size: 3rem;
+    cursor: pointer;
+    z-index: 10;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+}
+
+.slider-btn:hover {
+    opacity: 1;
+}
+
+.prev-btn {
+    left: 2%;
+}
+
+.next-btn {
+    right: 2%;
+}
+
+.slider-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--dw-black);
+    border-radius: 50%;
+    background-color: transparent;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.dot.active {
+    background-color: var(--dw-black);
+}
+
+.section-title {
+    text-align: center;
+    margin: 4rem 0 3rem;
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.grid-3 {
+    display: grid;
+    /* This forces exactly 3 equal-sized columns on desktop */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+/* We add a quick media query so it doesn't look squished on mobile phones/tablets */
+@media (max-width: 900px) {
+    .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+        /* 2 items per row on tablets */
+    }
+}
+
+@media (max-width: 600px) {
+    .grid-3 {
+        grid-template-columns: 1fr;
+        /* 1 item per row on phones */
+    }
+}
+
+.product-card {
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background-color: var(--dw-gray);
+    margin-bottom: 1rem;
+}
+
+.product-card p {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.price {
+    font-weight: bold;
+}
+
+.gallery-section {
+    margin-top: 10rem;
+    margin-bottom: -6rem;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 1rem;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 900px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.about-section {
+    padding: 4rem 1rem;
+    text-align: left;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.about-section p {
+    line-height: 1.8;
+    font-size: 1.1rem;
+    color: #cccccc;
+    margin-bottom: -5rem;
+}
+
+/* =========================================
+   SHOP PAGE STYLES
+========================================= */
+.shop-hero {
+    position: relative;
+    width: 100%;
+
+    /* 1. Remove 'height: 45vh;' and replace it with a panoramic aspect ratio */
+    aspect-ratio: 21 / 9;
+    /* Adjust this (e.g., 16/5 or 16/9) to perfectly match your photo's exact shape */
+
+    /* 2. Force the background to fit exactly width-to-width */
+    background-size: 100% auto;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: var(--dw-black);
+    /* Shows black if the image shape doesn't perfectly match the screen */
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 2px solid var(--dw-gray);
+}
+
+/* Dark tint overlay so the white text stays readable */
+.shop-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+
+.shop-hero h1 {
+    position: relative;
+    z-index: 2;
+    font-size: 4rem;
+    color: var(--dw-white);
+    letter-spacing: 2px;
+}
+
+/* Sort Dropdown Controls */
+.shop-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-bottom: 2rem;
+}
+
+.shop-controls label {
+    font-size: 0.7rem;
+    color: #888;
+    margin-bottom: 0.3rem;
+}
+
+.sort-select {
+    padding: 0.6rem 2rem 0.6rem 1rem;
+    border: 1px solid #444;
+    background-color: var(--dw-black);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.9rem;
+    outline: none;
+    cursor: pointer;
+}
+
+.sort-select:focus {
+    border-color: var(--dw-yellow);
+}
+
+/* =========================================
+   COLLECTION PAGE STYLES
+========================================= */
+.collection-card {
+    text-align: center;
+    transition: transform 0.3s ease;
+    display: block;
+    /* Makes the whole card clickable */
+}
+
+.collection-card:hover {
+    transform: translateY(-5px);
+}
+
+.collection-box {
+    background-color: var(--dw-white);
+    /* Forces white background for dark logos */
+    border: 1px solid #333;
+    /* Thin dark border */
+    aspect-ratio: 1 / 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.collection-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    /* Ensures the logo fits inside without cropping */
+}
+
+.collection-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-main);
+}
+
+/* =========================================
+   PRODUCT PAGE STYLES
+========================================= */
+.product-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4rem;
+    margin-top: 2rem;
+}
+
+.product-gallery {
+    flex: 1;
+    min-width: 300px;
+}
+
+.product-gallery .main-img {
+    width: 100%;
+    background-color: var(--dw-gray);
+    margin-bottom: 1rem;
+}
+
+.product-details {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.product-title {
+    font-size: 2.5rem;
+    line-height: 1.2;
+}
+
+.product-price {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--dw-yellow);
+}
+
+.quantity-selector input {
+    padding: 0.5rem;
+    width: 60px;
+    font-size: 1rem;
+    text-align: center;
+    border: 1px solid #444;
+    background-color: var(--dw-gray);
+    color: var(--text-main);
+    outline: none;
+}
+
+.quantity-selector input:focus {
+    border-color: var(--dw-yellow);
+}
+
+/* =========================================
+   CART PAGE STYLES
+========================================= */
+.cart-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.cart-items {
+    border-top: 2px solid var(--dw-gray);
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--dw-gray);
+    gap: 1.5rem;
+}
+
+.cart-item img {
+    width: 100px;
+    background-color: var(--dw-gray);
+}
+
+.item-details {
+    flex-grow: 1;
+}
+
+.cart-summary {
+    background-color: var(--dw-gray);
+    padding: 2rem;
+    height: fit-content;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.summary-row.total {
+    font-size: 1.5rem;
+    font-weight: bold;
+    border-top: 2px solid #333;
+    padding-top: 1rem;
+    margin-top: 1rem;
+}
+
+select.shipping-dropdown {
+    width: 100%;
+    padding: 0.8rem;
+    margin: 1rem 0 2rem;
+    border: 1px solid #444;
+    background-color: var(--dw-black);
+    color: var(--text-main);
+    outline: none;
+}
+
+select.shipping-dropdown:focus {
+    border-color: var(--dw-yellow);
+}
+
+.btn-checkout {
+    width: 100%;
+}
+
+/* =========================================
+   DEDICATED AUTHENTICATION PAGES
+========================================= */
+.auth-page {
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.auth-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+.back-link {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    color: var(--dw-white);
+    font-weight: 600;
+    z-index: 10;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.auth-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+}
+
+.auth-box {
+    background: var(--dw-white);
+    padding: 4rem 4rem 5rem 4rem;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.auth-logo {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.auth-logo img {
+    max-width: 180px;
+    height: auto;
+}
+
+.auth-tabs {
+    display: flex;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid #cccccc;
+}
+
+.auth-tabs .tab-btn {
+    flex: 1;
+    text-align: center;
+    padding-bottom: 1rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #000000;
+    position: relative;
+}
+
+.auth-tabs .tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #000000;
+}
+
+.auth-form .input-group {
+    margin-bottom: 1.5rem;
+}
+
+.auth-form label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #000000;
+}
+
+.auth-form input {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #000000;
+    background: #ffffff;
+    font-size: 1rem;
+    font-family: inherit;
+    outline: none;
+    color: #000000;
+}
+
+.auth-form input:focus {
+    border-width: 2px;
+}
+
+.reset-link {
+    display: block;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #888888;
+    margin-top: 1rem;
+    margin-bottom: 3rem;
+}
+
+.reset-link:hover {
+    color: #000000;
+}
+
+.btn-container {
+    text-align: center;
+}
+
+.btn-black {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 1rem 3.5rem;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 1rem;
+}
+
+.btn-black:hover {
+    opacity: 0.8;
+}
+
+/* =========================================
+   MOBILE & TABLET RESPONSIVENESS
+========================================= */
+
+/* Hide mobile menu buttons on Desktop */
+.hamburger,
+.close-menu {
+    display: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--dw-black);
+}
+
+/* --- Tablets & Mobile Phones (Max Width: 900px) --- */
+@media (max-width: 900px) {
+
+    /* 1. Hamburger Menu Logic */
+    .hamburger {
+        display: block;
+        /* Show hamburger */
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        /* Hides the menu off the left side of the screen */
+        width: 70%;
+        height: 100vh;
+        background-color: var(--dw-yellow);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: left 0.3s ease;
+        z-index: 2000;
+        /* Ensures it slides over everything */
+        box-shadow: 2px 0 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .nav-links.active {
+        left: 0;
+        /* Slides the menu in when active class is added */
+    }
+
+    .nav-links a {
+        font-size: 1.5rem;
+        margin: 1.5rem 0;
+        color: var(--dw-black);
+    }
+
+    .close-menu {
+        display: block;
+        /* Show close button */
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        font-size: 2rem;
+    }
+
+    /* 2. Fix Navbar Spacing */
+    .logo img {
+        max-height: 35px;
+        /* Shrink logo slightly */
+    }
+
+    .nav-icons {
+        gap: 0.8rem;
+        /* Bring icons closer together */
+    }
+
+    /* 3. Fix Giant Typography */
+    .shop-hero h1 {
+        font-size: 2.5rem;
+        /* Shrinks the giant "PRODUCTS" text */
+    }
+
+    .product-title {
+        font-size: 1.8rem;
+    }
+
+    /* 4. Fix Auth Box Crushing */
+    .auth-box {
+        padding: 2.5rem 2rem;
+        /* Reduces the massive whitespace so it fits on phones */
+    }
+
+    .btn-black {
+        padding: 1rem 2rem;
+        width: 100%;
+        /* Makes button full width on phones */
+    }
+
+    /* 5. Fix Product Page Layout */
+    .product-layout {
+        gap: 2rem;
+    }
+}
